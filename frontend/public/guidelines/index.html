@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=1, user-scalable=no" />
+
+  <meta name="theme-color" content="#70f">
+
+  <link rel="icon" href="/favicon.png" type="image/x-icon">
+  <meta name="description" content="The rules for profiles, messages and everything else on Duolicious, and how we enforce them.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duolicious">
+  <meta property="og:title" content="Duolicious | Community guidelines">
+  <meta property="og:description" content="The rules for profiles, messages and everything else on Duolicious, and how we enforce them.">
+  <meta property="og:image" content="https://duolicious.app/favicon.png">
+  <meta property="og:url" content="https://duolicious.app/guidelines/">
+  <link rel="canonical" href="https://duolicious.app/guidelines/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Duolicious | Community guidelines">
+  <meta name="twitter:description" content="The rules for profiles, messages and everything else on Duolicious, and how we enforce them.">
+  <meta name="twitter:image" content="https://duolicious.app/favicon.png">
+
+  <link rel="stylesheet" href="/assets/style.css">
+
+  <title>Duolicious | Community guidelines</title>
+</head>
+
+<body>
+
+  <div id="header">
+    <div id="header-inset">
+      <a href="/" id="logo">
+        <div class="big-logo">
+          <svg id="mySvg" width="48" height="48" viewBox="0 0 4.2333331 4.2333332">
+            <g id="myGroup"></g>
+          </svg>
+
+          <script>
+            // Existing SVG animation logic remains unchanged
+
+            const logo16RectCoordinates = [
+              { x: 1.5875,     y: 1.5875    },
+              { x: 1.3229166,  y: 1.5875    },
+              { x: 1.0583335,  y: 1.8520836 },
+              { x: 0.79375011, y: 1.5875    },
+              { x: 0.52916676, y: 1.5875    },
+              { x: 0.26458347, y: 1.8520836 },
+              { x: 0.26458347, y: 2.1166666 },
+              { x: 0.52916676, y: 2.3812499 },
+              { x: 0.79375011, y: 2.6458333 },
+              { x: 1.0583335,  y: 2.9104166 },
+              { x: 1.3229166,  y: 2.6458333 },
+              { x: 1.5875,     y: 2.3812499 },
+              { x: 1.8520833,  y: 2.1166666 },
+              { x: 1.8520833,  y: 1.8520836 },
+              { x: 2.1166666,  y: 1.5875    },
+              { x: 2.1166666,  y: 1.3229166 },
+              { x: 2.3812499,  y: 1.0583333 },
+              { x: 2.6458333,  y: 1.0583333 },
+              { x: 2.9104166,  y: 1.3229166 },
+              { x: 3.175,      y: 1.0583333 },
+              { x: 3.4395833,  y: 1.0583333 },
+              { x: 3.7041664,  y: 1.3229166 },
+              { x: 3.7041664,  y: 1.5875    },
+              { x: 3.4395833,  y: 1.8520833 },
+              { x: 3.175,      y: 2.1166666 },
+              { x: 2.9104166,  y: 2.3812499 },
+              { x: 2.6458333,  y: 2.1166666 },
+              { x: 2.3812499,  y: 1.8520833 },
+            ];
+
+            const color = 'white';
+            const rectSize = 0.26458332;
+            const duration = 400;
+            const stagger = 40;
+
+            const svgGroup = document.getElementById('myGroup');
+            const svgNS = 'http://www.w3.org/2000/svg';
+
+            const rects = logo16RectCoordinates.map((coord) => {
+              const rect = document.createElementNS(svgNS, 'rect');
+              rect.setAttribute('width', rectSize);
+              rect.setAttribute('height', rectSize);
+              rect.setAttribute('x', coord.x);
+              rect.setAttribute('y', coord.y);
+              rect.setAttribute('fill', color);
+              rect.setAttribute('opacity', 0);
+              svgGroup.appendChild(rect);
+              return rect;
+            });
+
+            function fadeStagger(rectEls, targetOpacity, fadeDuration, fadeStagger) {
+              return new Promise((resolve) => {
+                const startTime = performance.now();
+
+                function frame(now) {
+                  let allDone = true;
+
+                  rectEls.forEach((rect, i) => {
+                    const localDelay = i * fadeStagger;
+                    const localElapsed = now - startTime - localDelay;
+
+                    if (localElapsed < 0) {
+                      allDone = false;
+                    } else if (localElapsed < fadeDuration) {
+                      allDone = false;
+                      const progress = localElapsed / fadeDuration;
+                      const currentOpacity = parseFloat(rect.getAttribute('opacity'));
+                      const newOpacity =
+                        currentOpacity + (targetOpacity - currentOpacity) * progress;
+                      rect.setAttribute('opacity', newOpacity);
+                    } else {
+                      rect.setAttribute('opacity', targetOpacity);
+                    }
+                  });
+
+                  if (!allDone) {
+                    requestAnimationFrame(frame);
+                  } else {
+                    resolve();
+                  }
+                }
+                requestAnimationFrame(frame);
+              });
+            }
+
+            async function animateLoop() {
+              while (true) {
+                await fadeStagger(rects, 1, duration, stagger);
+                await new Promise((r) => setTimeout(r, 5000));
+                await fadeStagger(rects, 0, duration, stagger);
+              }
+            }
+
+            window.addEventListener('load', function() {
+              animateLoop();
+            });
+          </script>
+        </div>
+
+        <span>Duolicious</span>
+      </a>
+
+      <div class="links">
+        <a href="/clubs/">Clubs</a>
+        <a href="/guidelines/">Guidelines</a>
+        <a href="/faq/">FAQ</a>
+        <a href="https://github.com/duolicious">Open Source</a>
+      </div>
+
+      <div id="sign-up-container">
+        <a href="/" class="sign-up">
+          Sign Up
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="content">
+    <div id="content-inset">
+      <h1>Community Guidelines</h1>
+
+      <i>Last updated December 11, 2026</i>
+
+      <p>These rules apply to everything you do on Duolicious, including your profile, your messages and the clubs you join.</p>
+
+      <h2>Rules</h2>
+
+      <p id="no-minors-allowed"><b>1. Be 18 or older.</b> Duolicious is only for adults. Don’t post photos of children on their own or unclothed, even old photos of yourself, and never post anything that sexualises a minor. We report anyone who shares child sexual abuse material to the National Center for Missing and Exploited Children or the relevant local authorities.</p>
+
+      <p><b>2. Respect others.</b> Don’t insult, harass, threaten, bully or blackmail the people you talk to, including with slurs about who they are, and don’t tell anyone to hurt themselves. Don’t send sexual messages or images unless the other person clearly wants them. Don’t share someone’s personal information, photos or messages without their permission.</p>
+
+      <p><b>3. Keep your profile safe for work.</b> Keep nudity, sexual content and requests for sex out of your profile. This covers your photos, your name, your self-summary and everything else on your profile.</p>
+
+      <p><b>4. Don’t buy, sell or promote.</b> Don’t ask for or offer money, gifts, goods or services, whether that’s sex work, escorting, sugar dating, paid content, an investment or a loan. Don’t advertise, fundraise, campaign or try to build a following. Duolicious is for personal connections.</p>
+
+      <p><b>5. Be the real you.</b> Your profile has to be you. Don’t pretend to be someone else, use other people’s photos, or lie about your age or gender. You can use an avatar, but only post photos and content you have the right to use.</p>
+
+      <p><b>6. No violence or self-harm.</b> Don’t post content that shows, describes or celebrates violence against people or animals, weapons used to threaten people, terrorism or self-harm. Threats aimed at someone you’re talking to fall under rule 2.</p>
+
+      <p><b>7. No hate.</b> Don’t post hate symbols, such as Nazi imagery. We allow a wide range of views, but we may act on racist, sexist or other content that demeans people for who they are if it’s extreme or upsets a lot of members. Insults aimed at someone you’re talking to fall under rule 2.</p>
+
+      <p><b>8. One account per person.</b> Don’t have more than one account, and if we ban you, don’t make a new one.</p>
+
+      <p><b>9. Play fair.</b> Don’t send spam, use bots or unofficial apps to get around Duolicious’ limits, spread false information, or make false reports.</p>
+
+      <p><b>10. Follow the law.</b> Don’t use Duolicious for anything illegal that the rules above don’t already cover, such as human trafficking or asking for help to commit a crime.</p>
+
+      <h2>How We Enforce These Guidelines</h2>
+      <p>We use automated tools to check messages, profiles and photos when they’re sent, edited or uploaded. They include models that recognise rude intros and nudity, and checks for repeated messages, links, banned words and signs that someone is under 18. Depending on what they find, content may be hidden, blocked, removed or sent to our moderators. For example, intros that are likely to be rude go to the recipient’s hidden intros.</p>
+
+      <p>Our moderators review reports and flagged content. When someone breaks these rules, we may remove their content, limit what their account can do, hide it from other members or ban it. We may also act on behaviour outside Duolicious towards people met on Duolicious, and report illegal activity to the authorities. We may ban accounts without refunding purchases.</p>
+
+      <p>If you think we got something wrong, email support@duolicious.app and a person will review it.</p>
+
+      <h2>Reporting</h2>
+      <p>If someone breaks these rules or makes you feel unsafe, report them from their profile or your chat with them, or email support@duolicious.app. Reports are confidential. If someone just isn’t your type, skip them instead.</p>
+
+      <p>Only report real rule-breaking. Don’t make false reports, or report someone out of spite, bias or any other bad reason.</p>
+
+      <p>If someone has hurt you, put your safety first, then think about what you need, whether that’s holding them accountable, getting support or something else. If you report it to us, we’re here to help.</p>
+
+      <h2 id="safety-policy">Safety Policy</h2>
+      <p>This section, together with the rules, enforcement and reporting sections above, is our safety policy.</p>
+
+      <p><b>Prohibited content and conduct.</b> Everything the rules above forbid is prohibited. That includes anything that threatens public or personal safety, such as violence, sexual assault, stalking, harassment, threats, kidnapping, robbery, theft or drugging someone, whether it happens on Duolicious or when you meet someone from Duolicious.</p>
+
+      <p><b>Consent.</b> Engaging in sexual conduct with another person without their consent violates this policy and is against the law, and may result in criminal or civil liability.</p>
+
+      <p><b>Background checks.</b> We don’t run criminal background checks on members, and we don’t exclude people from Duolicious because of criminal convictions.</p>
+
+      <p><b>Age and identity checks.</b> Where the law requires an age check, members have to confirm they’re 18 or older before they can message anyone. The current app uses a face check and, if that can’t tell for sure, an age check by k-ID, our age verification partner. Older versions of the app use a selfie checked by AI. Elsewhere, members can choose to verify their age, gender and photos with the same checks, and we may ask a member to verify when they’re reported as fake or under 18. We don’t otherwise check members’ identities.</p>
+
+      <p><b>Suspensions and bans.</b> Moderators review reports. Some reports, such as several reports that an account is fake, can hide an account or require it to verify until a moderator reviews it. When a moderator finds that a member broke the rules, we may remove their content, limit or hide their account, or ban them. We ban members for serious violations, such as threats to someone’s safety, and for repeated violations.</p>
+
+      <p><b>Appeals.</b> Members can appeal a suspension or ban by emailing support@duolicious.app, and a person will review it.</p>
+
+      <p><b>Notifying other members.</b> We don’t notify other members who have talked to someone when we receive a report about that person.</p>
+
+      <p><b>Safety measures.</b></p>
+      <ul>
+        <li>Automated checks on messages, profiles and photos, described above.</li>
+        <li>Age checks where the law requires them, and optional verification of age, gender and photos.</li>
+        <li>A Verification Level setting that lets you hide from members who haven’t verified.</li>
+        <li>Hidden intros, which keep intros that are likely to be rude out of your inbox.</li>
+        <li>Skipping, which stops someone from seeing you or messaging you.</li>
+        <li>Reporting from any profile or chat, reviewed by our moderators.</li>
+      </ul>
+
+      <p><b>Resources in Colorado.</b> If you’re in danger, call 911. If you’ve experienced sexual assault, domestic violence or another crime, these organisations can help:</p>
+      <ul>
+        <li>Colorado Crisis Services: call 1-844-493-8255 or text TALK to 38255</li>
+        <li>Colorado Coalition Against Sexual Assault: <a href="https://www.ccasa.org/">ccasa.org</a></li>
+        <li>Violence Free Colorado: <a href="https://www.violencefreecolorado.org/">violencefreecolorado.org</a></li>
+        <li>National Sexual Assault Hotline (RAINN): call 1-800-656-4673 or visit <a href="https://www.rainn.org/">rainn.org</a></li>
+        <li>National Domestic Violence Hotline: call 1-800-799-7233 or visit <a href="https://www.thehotline.org/">thehotline.org</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="footer">
+    <div>
+      <div id="bottom-nav">
+        <div>
+          <span>About</span>
+          <ul>
+            <li><a href="/clubs/">Clubs</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span>Legal</span>
+          <ul>
+            <li><a href="/guidelines/">Guidelines</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/consumer-health-data/">Consumer Health Data</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div id="footer-legal">
+        <div class="logo">Duolicious</div>
+
+        <p class="foss">Duolicious is free software licensed under the <a target="_blank" href="https://www.gnu.org/licenses/agpl-3.0.en.html">AGPLv3</a>. The source code used to make Duolicious is available <a target="_blank" href="https://github.com/duolicious">here</a>.</p>
+      </div>
+    </div>
+
+    <div id="socials">
+      <ul>
+        <li>
+          <a target="_blank" href="https://twitter.com/duoliciousapp">
+            <img src="/assets/social/twitter-white.svg" />
+          </a>
+        </li>
+        <li>
+          <a target="_blank" href="https://www.reddit.com/r/duolicious">
+            <img src="/assets/social/reddit-white.svg" />
+          </a>
+        </li>
+        <li>
+          <a target="_blank" href="https://github.com/duolicious">
+            <img src="/assets/social/github-white.svg" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

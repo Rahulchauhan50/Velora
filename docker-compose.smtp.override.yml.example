@@ -1,0 +1,26 @@
+# Copy to docker-compose.smtp.override.yml alongside .env.smtp, then pass --env-file .env.smtp:
+#   Local (keeps ports 3051-3054, no rebuild needed because ./backend is mounted at /app:ro):
+#     docker compose --env-file .env.smtp -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.smtp.override.yml up -d --no-build --force-recreate api
+#   VPS:
+#     docker compose --env-file .env.smtp -f docker-compose.yml -f docker-compose.smtp.override.yml up -d --build api
+#
+# Uses `environment:` (not `env_file:`) so values override backend/docker-compose.yml defaults.
+services:
+  api:
+    environment:
+      DUO_ENV: "${DUO_ENV:-prod}"
+      DUO_SMTP_HOST: "${DUO_SMTP_HOST}"
+      DUO_SMTP_PORT: "${DUO_SMTP_PORT}"
+      DUO_SMTP_USER: "${DUO_SMTP_USER}"
+      DUO_SMTP_PASS: "${DUO_SMTP_PASS}"
+      DUO_SMTP_FROM: "${DUO_SMTP_FROM}"
+      DUO_SMTP_FROM_NAME: "${DUO_SMTP_FROM_NAME:-Amoura}"
+  cron:
+    environment:
+      DUO_ENV: "${DUO_ENV:-prod}"
+      DUO_SMTP_HOST: "${DUO_SMTP_HOST}"
+      DUO_SMTP_PORT: "${DUO_SMTP_PORT}"
+      DUO_SMTP_USER: "${DUO_SMTP_USER}"
+      DUO_SMTP_PASS: "${DUO_SMTP_PASS}"
+      DUO_SMTP_FROM: "${DUO_SMTP_FROM}"
+      DUO_SMTP_FROM_NAME: "${DUO_SMTP_FROM_NAME:-Amoura}"

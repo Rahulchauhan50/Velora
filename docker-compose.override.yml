@@ -1,0 +1,42 @@
+services:
+  frontend:
+    command: ["npx", "expo", "start", "--web", "--port", "3050"]
+    ports: !override
+      - "3050:3050"
+    environment:
+      DUO_API_URL: http://localhost:3051
+      DUO_CHAT_URL: ws://localhost:3051/chat
+      DUO_IMAGES_URL: http://localhost:3053/s3-mock-bucket
+      DUO_AUDIO_URL: http://localhost:3053/s3-mock-audio-bucket
+      DUO_STATUS_URL: http://localhost:3054
+      DUO_LIVENESS_PAGE_URL: http://localhost:3050/liveness
+
+  api:
+    ports: !override
+      - "3051:5000"
+    environment:
+      DUO_SPOTIFY_REDIRECT_URI: http://localhost:3051/spotify/callback
+      DUO_SPOTIFY_WEB_REDIRECT_URL: http://localhost:3050/profile
+      DUO_SPOTIFY_APEX_REDIRECT_URL: http://localhost:3050/profile
+      DUO_DISCORD_REDIRECT_URI: http://localhost:3051/auth/discord/callback
+      DUO_DISCORD_WEB_REDIRECT_URL: http://localhost:3050/
+      DUO_DISCORD_APEX_REDIRECT_URL: http://localhost:3050/
+      DUO_PAYPAL_RETURN_URL: http://localhost:3051/paypal/return
+      DUO_PAYPAL_WEB_REDIRECT_URL: http://localhost:3050/
+      DUO_PAYPAL_APEX_REDIRECT_URL: http://localhost:3050/
+
+  smtp:
+    ports: !override
+      - "1025:1025"
+      - "3052:8025"
+
+  s3mock:
+    ports: !override
+      - "3053:9090"
+
+  status:
+    ports: !override
+      - "3054:8080"
+
+  redis:
+    ports: !override []

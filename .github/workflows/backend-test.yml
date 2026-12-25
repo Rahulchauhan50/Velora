@@ -1,0 +1,57 @@
+name: Backend Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - backend/**
+      - Makefile
+      - .github/workflows/backend-test.yml
+  pull_request:
+    paths:
+      - backend/**
+      - Makefile
+      - .github/workflows/backend-test.yml
+
+jobs:
+  mypy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version-file: backend/.python-version
+    - run: make backend-typecheck
+
+  functionality-tests:
+    name: functionality-tests-${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        include:
+          - suite: 2
+            cron_cleaner_dry_run: 'true'
+
+    steps:
+      - name: Check Out Code
+        uses: actions/checkout@v4
+
+      - name: Run functionality tests
+        run: make backend-functionality SUITE=${{ matrix.suite }}
+        env:
+          # Empty outside suite 2, which the compose file reads as unset.
+          DUO_CRON_PHOTO_CLEANER_DRY_RUN: ${{ matrix.cron_cleaner_dry_run }}
+          DUO_CRON_AUDIO_CLEANER_DRY_RUN: ${{ matrix.cron_cleaner_dry_run }}
+
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Out Code
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: make backend-unit

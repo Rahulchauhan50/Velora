@@ -1,0 +1,23 @@
+# AI / editor folders
+.claude
+.kilo/
+
+# Secrets & environment files (keep *.example templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+docker-compose.smtp.override.yml
+docker-compose.vps.yml
+
+# Local DB dumps, exported media & archives
+/dump.sql
+/*.dump
+/*.tar.gz
+/*.zip
+/s3mockroot/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
